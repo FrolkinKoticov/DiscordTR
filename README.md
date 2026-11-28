@@ -28,6 +28,17 @@ This builds `~/Applications/DiscordTR.app`. Open it and a speech-bubble icon app
 
 Always open Discord through DiscordTR: a Discord started from the Dock skips the bypass.
 
+## Troubleshooting
+
+**`zsh: command not found: brew`** — Homebrew is installed but not on your PATH. Run:
+
+```sh
+echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
+source ~/.zprofile
+```
+
+No Homebrew at all? Install it from [brew.sh](https://brew.sh) first.
+
 ## Limitations
 
 - Voice and video use UDP, which the proxy does not carry. If voice servers are blocked too, calls may still need a VPN.
