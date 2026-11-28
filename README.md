@@ -13,7 +13,7 @@ It runs [SpoofDPI](https://github.com/xvzc/SpoofDPI) as a local proxy, points th
 ## Install
 
 ```sh
-git clone https://github.com/<you>/DiscordTR.git
+git clone https://github.com/FrolkinKoticov/DiscordTR.git
 cd DiscordTR
 ./build.sh
 ```
