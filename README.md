@@ -6,7 +6,8 @@ It runs [SpoofDPI](https://github.com/xvzc/SpoofDPI) as a local proxy, points th
 
 ## Requirements
 
-- macOS 13 or later, Apple Silicon (Homebrew at `/opt/homebrew`)
+- macOS 13 or later (Apple Silicon or Intel)
+- [Homebrew](https://brew.sh)
 - Xcode Command Line Tools (`xcode-select --install`)
 - `brew install spoofdpi`
 
@@ -30,14 +31,22 @@ Always open Discord through DiscordTR: a Discord started from the Dock skips the
 
 ## Troubleshooting
 
-**`zsh: command not found: brew`** — Homebrew is installed but not on your PATH. Run:
+**`zsh: command not found: brew`** — first check whether Homebrew is installed:
 
 ```sh
-echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
-source ~/.zprofile
+ls /opt/homebrew/bin/brew /usr/local/bin/brew
 ```
 
-No Homebrew at all? Install it from [brew.sh](https://brew.sh) first.
+- Neither file exists: install Homebrew from [brew.sh](https://brew.sh). At the end, the installer prints the PATH commands to run; run them.
+- One exists but `brew` is still not found: add it to your PATH, using the path that exists:
+
+  ```sh
+  echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile   # Apple Silicon
+  echo 'eval "$(/usr/local/bin/brew shellenv)"' >> ~/.zprofile      # Intel
+  source ~/.zprofile
+  ```
+
+**`.zprofile: no such file or directory: /opt/homebrew/bin/brew`** — a PATH line was added for a Homebrew that isn't there. Open the file with `open -e ~/.zprofile`, delete the `brew shellenv` lines, save, then follow the steps above.
 
 ## Limitations
 

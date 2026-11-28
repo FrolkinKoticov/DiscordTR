@@ -1,7 +1,9 @@
 import AppKit
 import SwiftUI
 
-let spoofdpiPath = "/opt/homebrew/bin/spoofdpi"
+// Homebrew installs to /opt/homebrew on Apple Silicon and /usr/local on Intel.
+let spoofdpiPath = ["/opt/homebrew/bin/spoofdpi", "/usr/local/bin/spoofdpi"]
+    .first { FileManager.default.isExecutableFile(atPath: $0) }
 let proxyHost = "127.0.0.1"
 let proxyPort = "8080"
 
@@ -83,7 +85,7 @@ final class Bypass: ObservableObject {
     }
 
     func start() {
-        guard FileManager.default.isExecutableFile(atPath: spoofdpiPath) else {
+        guard let spoofdpiPath else {
             error = "spoofdpi not found. Run: brew install spoofdpi"
             return
         }
